@@ -1,91 +1,134 @@
-import React, { useEffect, useState } from "react";
-import { FiSun, FiMoon } from "react-icons/fi";
-import { Link, useLocation } from "react-router-dom";
+import { useState } from "react";
+import { NavLink, Link } from "react-router-dom";
+import { Button, Stack, IconButton, Box } from "@mui/material";
+import { useColorScheme } from "@mui/material/styles";
+import DarkModeIcon from "@mui/icons-material/DarkMode";
+import LightModeIcon from "@mui/icons-material/LightMode";
+import logoSite from "/assets/logo.svg";
+import darkLogo from '/assets/logo-dark.svg'
+
+const links = [
+    { to: "/", label: "Asosiy" },
+    { to: "/about", label: "Biz haqimizda" },
+    { to: "/services", label: "Kurslar" },
+    { to: "/contact", label: "Bog'lanish" },
+];
 
 export default function Navbar() {
-    const location = useLocation();
+    const [open, setOpen] = useState(false);
+    const { mode, setMode } = useColorScheme();
 
-    const [dark, setDark] = useState(() => {
-        try {
-            const v = localStorage.getItem("prefers-dark");
-            return v ? JSON.parse(v) : false;
-        } catch (e) {
-            return false;
-        }
-    });
+    if (!mode) {
+        return null;
+    }
 
-    useEffect(() => {
-        const root = document.documentElement;
-        if (dark) {
-            root.classList.add("dark");
-        } else {
-            root.classList.remove("dark");
-        }
-        localStorage.setItem("prefers-dark", JSON.stringify(dark));
-    }, [dark]);
+    const baseLink =
+        "px-3 py-2 text-md font-medium transition-colors !text-[--mui-palette-text-primary]";
+    const active =
+        "!text-blue-500 border-b border-[--mui-palette-primary-main]";
+    const inactive =
+        "hover:!text-blue-500 dark:!text-[--mui-palette-primary-main]";
 
-    const links = [
-        { to: "/", label: "Asosiy" },
-        { to: "/kurslar", label: "Kurslar" },
-        { to: "/biz-haqimizda", label: "Biz haqimizda" },
-        { to: "/boglanish", label: "Bog'lanish" },
-    ];
+
+    const toggleMode = () => setMode(mode === "dark" ? "light" : "dark");
 
     return (
-        <header className="w-full bg-white shadow-xl fixed top-0 left-0 z-50 transition">
-            <div className="max-w-[1300px] mx-auto px-4 sm:px-6 lg:px-8">
-                <div className="flex items-center justify-between h-20">
-                    <div className="flex items-center space-x-4">
-                        <Link to="/" className="flex items-center gap-2">
-                            <img
-                                src="/assets/logo-dark.svg"
-                                alt="IT Live Logo"
-                                className="h-8"
-                            />
-                        </Link>
+        <Box component="header"
+            sx={{
+                position: "sticky",
+                top: 0,
+                zIndex: (t) => t.zIndex.appBar,
+                bgcolor: "background.paper",
+                color: "text.primary",
+                borderBottom: 1,
+                borderColor: "divider",
+                backdropFilter: "blur(8px)",
+                width: "100%",
+            }}>
+            <nav className="container ">
+                <div className="flex h-16 items-center justify-between">
+                    {/* Brand */}
+                    <Link to="/" className="shrink-0">
+                        {mode === 'light' ? <img src={logoSite} alt="logo" className="h-8 w-auto" /> :
+                            <img src={darkLogo} alt="logo" className="h-8 w-auto" />
+                        }
+                    </Link>
 
-                        <nav className="hidden md:flex items-center space-x-6 ml-6">
-                            {links.map((link) => (
-                                <Link
-                                    key={link.to}
-                                    to={link.to}
-                                    className={`pb-1 transition ${location.pathname === link.to
-                                        ? "border-b-2 border-blue-500 text-blue-600 dark:text-blue-400"
-                                        : "text-black dark:text-black hover:text-blue-500 dark:hover:text-blue-400"
-                                        }`}
+                    {/* Desktop nav */}
+                    <ul className="hidden md:flex items-center gap-2">
+                        {links.map((l) => (
+                            <li key={l.to}>
+                                <NavLink
+                                    to={l.to}
+                                    end={l.to === "/"}
+                                    className={({ isActive }) =>
+                                        [baseLink, isActive ? active : inactive].join(" ")
+                                    }
                                 >
-                                    {link.label}
-                                </Link>
-                            ))}
-                        </nav>
-                    </div>
+                                    {l.label}
+                                </NavLink>
+                            </li>
+                        ))}
+                    </ul>
 
-                    <div className="flex items-center space-x-3">
-                        <button
-                            onClick={() => setDark((d) => !d)}
-                            title={dark ? "Light mode" : "Dark mode"}
-                            className="p-2 rounded-full bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-200 shadow-sm"
-                        >
-                            {dark ? <FiMoon size={18} /> : <FiSun size={18} />}
-                        </button>
-
-                        <Link
-                            to="https://examify.uz/"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-block px-4 py-2 rounded-xl bg-black text-white shadow-md hover:opacity-90 transition font-medium"
-                        >
-                            Examify
-                        </Link>
-                        <Link
-                            to="/login"
-                            className="inline-flex items-center px-4 py-2 rounded-xl bg-blue-500 text-white font-medium shadow-sm hover:bg-blue-600 transition"
-                        >
+                    {/* Desktop actions */}
+                    <div className="hidden md:flex items-center gap-3">
+                        <IconButton onClick={toggleMode} color="inherit" aria-label="Toggle dark mode">
+                            {mode === "dark" ? <LightModeIcon /> : <DarkModeIcon />}
+                        </IconButton>
+                        <Button variant="contained" component={Link} to="/auth">
                             Kirish
-                        </Link>
+                        </Button>
                     </div>
+
+
+                    {/* Mobile hamburger */}
+                    <button
+                        className="md:hidden inline-flex items-center justify-center rounded-md p-2 text-gray-700 hover:bg-black/5 focus:outline-none"
+                        aria-label="Toggle menu"
+                        aria-expanded={open}
+                        onClick={() => setOpen((s) => !s)}
+                    >
+                        <svg className="h-6 w-6" viewBox="0 0 24 24" fill="none">
+                            {open ? (
+                                <path d="M6 18L18 6M6 6l12 12" stroke="currentColor" strokeWidth="2" />
+                            ) : (
+                                <path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" strokeWidth="2" />
+                            )}
+                        </svg>
+                    </button>
                 </div>
-            </div>
-        </header>
+
+                {/* Mobile menu */}
+                {open && (
+                    <div className="md:hidden pb-4 space-y-2">
+                        <ul className="space-y-1">
+                            {links.map((l) => (
+                                <li key={l.to}>
+                                    <NavLink
+                                        to={l.to}
+                                        end={l.to === "/"}
+                                        className={({ isActive }) =>
+                                            ["block", baseLink, isActive ? active : inactive].join(" ")
+                                        }
+                                        onClick={() => setOpen(false)}
+                                    >
+                                        {l.label}
+                                    </NavLink>
+                                </li>
+                            ))}
+                        </ul>
+                        <Stack spacing={1.5} direction="row">
+                            <IconButton onClick={toggleMode} color="inherit" aria-label="Toggle dark mode" sx={{ mr: 1 }}>
+                                {mode === "dark" ? <LightModeIcon /> : <DarkModeIcon />}
+                            </IconButton>
+                            <Button fullWidth variant="contained" component={Link} to="/auth" onClick={() => setOpen(false)}>
+                                Kirish
+                            </Button>
+                        </Stack>
+                    </div>
+                )}
+            </nav>
+        </Box>
     );
 }

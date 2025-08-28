@@ -8,7 +8,6 @@ import Navbar from "../components/Header";
 export default function Contact() {
     return (
         <>
-            <Navbar />
 
             <section>
                 <div className="max-w-[1200px] m-auto mt-[120px]">
@@ -72,7 +71,6 @@ export default function Contact() {
 
 
 
-            <Footer />
 
         </>
     );

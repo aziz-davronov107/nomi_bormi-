@@ -6,7 +6,6 @@ import { FaFacebook, FaGithub, FaInstagram, FaLinkedin, FaTelegram } from 'react
 function About() {
     return (
         <>
-            <Navbar />
 
             <section>
                 <div className="max-w-[1300px] m-auto mt-[120px]">
@@ -143,7 +142,6 @@ function About() {
                     </div>
                 </div>
             </section >
-            <Footer />
         </>
     )
 }

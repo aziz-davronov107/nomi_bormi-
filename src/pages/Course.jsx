@@ -50,7 +50,6 @@ function Course() {
 
     return (
         <>
-            <Navbar />
 
             <section className='w-full bg-white py-8'>
                 <div className='max-w-[1300px] m-auto'>
@@ -123,8 +122,6 @@ function Course() {
                     <Button variant="contained" className="!px-[30px] !py-2 !rounded-2xl">Ko`proq korish</Button>
                 </div>
             </section>
-
-            <Footer />
         </>
     )
 }
