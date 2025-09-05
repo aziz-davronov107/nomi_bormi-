@@ -1,129 +1,137 @@
-import React, { useState } from 'react'
-import Navbar from '../components/Header'
-import Footer from '../components/Footer';
-import Stack from '@mui/material/Stack';
-import Button from '@mui/material/Button';
+import React, { useEffect, useState } from "react";
+import Button from "@mui/material/Button";
+import axios from "axios";
 
 function Course() {
-    const categories = [
-        "Barcha kurslar",
-        "Backend",
-        "Frontend",
-        "Foundation",
-        "Mobil",
-        "IT Matematika",
-        "Buxgalteriya"
-    ];
+  const [categories, setCategories] = useState([]);
+  const [courses, setCourses] = useState([]);
+  const [active, setActive] = useState(0);
 
-    const [active, setActive] = useState("Barcha kurslar");
+  // Kategoriyalarni olish
+  useEffect(() => {
+    const fetchCategories = async () => {
+      try {
+        const res = await axios.get(
+          "http://18.199.221.227:1170/api/course-category/all"
+        );
+        const data = res.data.data;
+        setCategories([{ id: 0, name: "Barcha kurslar" }, ...data]);
+      } catch (error) {
+        alert(error.message);
+      }
+    };
+    fetchCategories();
+  }, []);
 
-    const courses = [
-        {
-            id: 1,
-            title: "PHP LARAVEL",
-            category: "Backend",
-            instructor: "Ergashev Abdulla",
-            discount: "60%",
-            oldPrice: "997500 UZS",
-            newPrice: "399000 UZS",
-            img: "assets/pbf_fd37e99b-5b08-4e7f-b4af-595bb64707bf.png",
-            instructorImg: "assets/Screenshot from 2025-08-26 15-48-02.png",
-            tagColor: "bg-red-300"
-        },
-        {
-            id: 2,
-            title: "FOUNDATION",
-            category: "Foundation",
-            instructor: "Safarov Oybek",
-            discount: "60%",
-            oldPrice: "747500 UZS",
-            newPrice: "299000 UZS",
-            img: "assets/pbf_e6f6d199-accf-4f46-bb94-449c4997686e.png",
-            instructorImg: "assets/Screenshot from 2025-08-26 15-48-02.png",
-            tagColor: "bg-yellow-500"
-        }
-    ];
+  // Kurslarni olish (kategoriya bo‘yicha)
+  useEffect(() => {
+    const fetchCourses = async () => {
+      try {
+        const res = await axios.get("http://18.199.221.227:1170/api/courses", {
+          params: active === 0 ? {} : { categoryId: active }, // agar 0 bo‘lsa hammasi
+        });
+        const data = res.data.data;
+        setCourses(data);
+      } catch (error) {
+        if (error.response && error.response.status === 404) {
+        setCourses([]); // kurslarni bo‘shatib qo‘yish
+      } else {
+        alert("Xatolik yuz berdi: " + error.message);
+        console.error("Xatolik:", error.message);
+      }
+      }
+    };
+    fetchCourses();
+  }, [active]);
 
-    const filteredCourses = active === "Barcha kurslar"
-        ? courses
-        : courses.filter(course => course.category === active);
+  return (
+    <section className="w-full py-8">
+      <div className="max-w-[1300px] m-auto">
+        <div className="mt-[120px]">
+          <span className="text-[60px]">
+            <strong>Kurslar</strong>
+          </span>
+        </div>
 
-    return (
-        <>
+        {/* Kategoriya tugmalari */}
+        <div className="flex flex-wrap gap-4 justify-center py-4">
+          {categories.map((cat) => (
+            <button
+              key={cat.id}
+              onClick={() => setActive(cat.id)}
+              className={`px-4 py-2 rounded-md border text-sm font-medium transition 
+                ${
+                  active === cat.id
+                    ? "bg-blue-600 text-white shadow-md"
+                    : "text-blue-600 border-blue-600 hover:bg-blue-100"
+                }`}
+            >
+              {cat.name}
+            </button>
+          ))}
+        </div>
 
-            <section className='w-full bg-white py-8'>
-                <div className='max-w-[1300px] m-auto'>
-                    <div className='mt-[120px]'>
-                        <span className='text-[60px]'>
-                            <strong>Kurslar</strong>
-                        </span>
-                    </div>
-
-                    <div className="flex flex-wrap gap-4 justify-center py-4">
-                        {categories.map((cat) => (
-                            <button
-                                key={cat}
-                                onClick={() => setActive(cat)}
-                                className={`px-4 py-2 rounded-md border text-sm font-medium transition 
-                                    ${active === cat
-                                        ? "bg-blue-600 text-white shadow-md"
-                                        : "text-blue-600 border-blue-600 hover:bg-blue-100"
-                                    }`}
-                            >
-                                {cat}
-                            </button>
-                        ))}
-                    </div>
-
-                    <div className="flex flex-wrap gap-6 mt-8">
-                        {filteredCourses.map((course) => (
-                            <div key={course.id} className="w-[380px] h-[410px] bg-white rounded-sm shadow-lg overflow-hidden">
-                                <div className="relative">
-                                    <img
-                                        src={course.img}
-                                        alt={course.title}
-                                        className="w-full h-[180px] object-cover"
-                                    />
-                                    <span className={`absolute top-3 left-3 ${course.tagColor} text-white text-sm font-semibold px-3 py-1 rounded-full`}>
-                                        {course.title}
-                                    </span>
-                                </div>
-
-                                <div className="p-5">
-                                    <div className="flex items-center gap-3 mb-3">
-                                        <img
-                                            src={course.instructorImg}
-                                            alt={course.instructor}
-                                            className="w-10 h-10 rounded-full"
-                                        />
-                                        <h3 className="text-gray-700 font-semibold">{course.instructor}</h3>
-                                    </div>
-
-                                    <h2 className="text-xl font-bold mb-3">{course.title}</h2>
-
-                                    <div className="flex justify-between items-center mb-3">
-                                        <p className="text-gray-600">Chegirma:</p>
-                                        <span className="text-xl font-bold">{course.discount}</span>
-                                    </div>
-
-                                    <p className="text-gray-600 mb-1">Kurs narxi:</p>
-                                    <div className="flex items-center gap-3 justify-between">
-                                        <span className="line-through text-gray-400 text-lg">
-                                            {course.oldPrice}
-                                        </span>
-                                        <span className="text-2xl font-bold text-black">{course.newPrice}</span>
-                                    </div>
-                                </div>
-                            </div>
-                        ))}
-                    </div>
+        {/* Kurslar ro‘yxati */}
+        <div className="flex flex-wrap gap-6 mt-8">
+          {courses.length > 0 ? (
+            courses.map((course) => (
+              <div
+                key={course.id}
+                className="w-[380px] h-[410px] rounded-sm shadow-lg overflow-hidden"
+              >
+                <div className="relative">
+                  <img
+                    src={course.banner}
+                    alt={course.about}
+                    className="w-full h-[180px] object-cover"
+                  />
+                  <span className="absolute top-3 left-3 bg-blue-500 text-white text-sm font-semibold px-3 py-1 rounded-full">
+                    {course.name}
+                  </span>
                 </div>
-                <div className='flex justify-center mt-[50px]'>
-                    <Button variant="contained" className="!px-[30px] !py-2 !rounded-2xl">Ko`proq korish</Button>
+
+                <div className="p-5">
+                  {/* Mentor */}
+                  <div className="flex items-center gap-3 mb-3">
+                    <img
+                      src={course.mentor?.image || "/default-avatar.png"}
+                      alt={course.mentor?.fullName}
+                      className="w-10 h-10 rounded-full"
+                    />
+                    <h3 className="text-gray-700 font-semibold">
+                      {course.mentor?.fullName}
+                    </h3>
+                  </div>
+
+                  {/* Title */}
+                  <h2 className="text-xl font-bold mb-3">{course.name}</h2>
+
+                  {/* Price */}
+                  <p className="text-gray-600 mb-1">Kurs narxi:</p>
+                  <div className="flex items-center gap-3 justify-between">
+                    <span className="text-2xl font-bold">
+                      {course.price} UZS
+                    </span>
+                  </div>
                 </div>
-            </section>
-        </>
-    )
+              </div>
+            ))
+          ) : (
+            <div className="w-full text-center py-16 text-gray-500 text-xl font-medium">
+              Bu kategoriyada kurs topilmadi 😕
+            </div>
+          )}
+        </div>
+
+        {/* Ko‘proq ko‘rish */}
+        <div className="flex justify-center mt-[50px]">
+          <Button variant="contained" className="!px-[30px] !py-2 !rounded-2xl">
+            Ko‘proq ko‘rish
+          </Button>
+        </div>
+      </div>
+    </section>
+  );
 }
 
 export default Course;

@@ -11,7 +11,7 @@ function About() {
                 <div className="max-w-[1300px] m-auto mt-[120px]">
                     <div className='max-w-[1250px] m-auto'>
                         <strong className="text-[50px]">Biz haqimizda</strong>
-                        <p className='text-gray-800'>
+                        <p className='text-gray-600'>
                             IT LIVE ACADEMY - 08.09.2022 yil tashkil etilgan va hozirgacha faoliyat olib kelmoqda. IT LIVE ACADEMY kompaniyasining asosiy faoliyat turi ikkiga bo'linadi, -Kelajak kasblariga <br /> o'qitish -IT sohasida xizmatlarini yetkazib berish dan iborat. Bizning akademiyamiz axborot texnologiyalarining barcha tendensiyalari bilan yaqindan <br /> tanishtiradi. Shinam o‘quv binosi va zamonaviy texnologiyalarga asoslangan kurslar dasturi bilan yurtimizning eng yirik, xalqaro kompaniyalarida IT karyerangizni <br /> boshlaysiz.
                         </p>
                     </div>
@@ -61,7 +61,7 @@ function About() {
                 </div>
             </section>
 
-            <section className="bg-gray-100 p-5">
+            <section className=" p-5">
                 <div className="max-w-[1250px] m-auto mt-[50px]">
                     <strong className="text-[40px] block mb-8">Sertifikat va guvohnomalar</strong>
 
@@ -106,7 +106,7 @@ function About() {
             <section>
                 <div className="max-w-[1300px] m-auto mt-[50px]">
                     <div className='mt-[120px]'>
-                        <p className='text-center'><strong className='text-[40px]'>Tajribali Mentorlar</strong> <br /> <span className='text-[20px] text-gray-600'> Barcha kurslarimiz tajribali mentorlar tomonidan tayyorlangan</span>
+                        <p className=' text-center'><strong className='text-[40px]'>Tajribali Mentorlar</strong> <br /> <span className='text-[20px] text-gray-600'> Barcha kurslarimiz tajribali mentorlar tomonidan tayyorlangan</span>
                         </p>
 
                     </div>
@@ -126,8 +126,8 @@ function About() {
                                     />
 
                                     <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-end p-4">
-                                        <h3 className="text-white text-lg font-semibold">Safarov Oybek</h3>
-                                        <p className="text-gray-300 text-sm mb-2">Mobile dasturchi</p>
+                                        <h3 className=" text-lg font-semibold">Safarov Oybek</h3>
+                                        <p className=" text-sm mb-2">Mobile dasturchi</p>
 
                                         <div className="flex gap-3 text-white text-xl">
                                             <a href="#"><FaTelegram className="hover:text-blue-400" /></a>

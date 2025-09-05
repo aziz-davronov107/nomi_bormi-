@@ -14,13 +14,11 @@ function App() {
       <main className="min-h-screen transition-colors
                  bg-[var(--mui-palette-background-default)]
                  text-[var(--mui-palette-text-primary)]">
-
-
         <Routes>
           <Route path="/" element={<Home />} />
-          <Route path="/kurslar" element={<Course />} />
-          <Route path="/biz-haqimizda" element={<About />} />
-          <Route path="/boglanish" element={<Contact />} />
+          <Route path="/course" element={<Course />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/contact" element={<Contact />} />
         </Routes>
       </main>
       <Footer />

@@ -9,9 +9,9 @@ import darkLogo from '/assets/logo-dark.svg'
 
 const links = [
     { to: "/", label: "Asosiy" },
-    { to: "/about", label: "Biz haqimizda" },
-    { to: "/services", label: "Kurslar" },
-    { to: "/contact", label: "Bog'lanish" },
+    { to: "about", label: "Biz haqimizda" },
+    { to: "course", label: "Kurslar" },
+    { to: "contact", label: "Bog'lanish" },
 ];
 
 export default function Navbar() {
@@ -45,12 +45,12 @@ export default function Navbar() {
                 backdropFilter: "blur(8px)",
                 width: "100%",
             }}>
-            <nav className="container ">
+            <nav className="max-w-[1200px] m-auto">
                 <div className="flex h-16 items-center justify-between">
                     {/* Brand */}
                     <Link to="/" className="shrink-0">
-                        {mode === 'light' ? <img src={logoSite} alt="logo" className="h-8 w-auto" /> :
-                            <img src={darkLogo} alt="logo" className="h-8 w-auto" />
+                        {mode === 'light' ? <img src={darkLogo} alt="logo" className="h-8 w-auto" /> :
+                            <img src={logoSite} alt="logo" className="h-8 w-auto" />
                         }
                     </Link>
 
